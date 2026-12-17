@@ -1,0 +1,18 @@
+rule,severity,failures
+category gaps,Warning,53.00
+customer keys,Critical,0.00
+invalid item,Critical,0.00
+invalid purchase,Critical,0.00
+item keys,Critical,0.00
+line discrepancy cents,Critical,0.00
+mart discrepancy cents,Critical,0.00
+missing dates,Warning,6.00
+order grain,Critical,0.00
+order keys,Critical,0.00
+orphan lines,Critical,0.00
+payment keys,Critical,0.00
+product keys,Critical,0.00
+unknown category baskets,Warning,1418.00
+unknown products,Critical,0.00
+unmatched payments on baskets,Warning,1.00
+unpriced orders,Warning,775.00

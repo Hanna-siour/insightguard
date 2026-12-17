@@ -1,0 +1,2 @@
+# Decisions
+Use Olist for its item, payment and repeat-identity keys. Count every item-backed purchase at placement regardless of terminal status to avoid conditioning on eventual delivery. Use full basket value assigned once to its highest-spend category, with lexical tie breaking. Keep 2016 for customer history and flag the thin August tail. Local Flask with offline Plotly keeps computation and evidence inspectable. No paid requests.
