@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InsightGuard · Business Monitoring & Statistical Diagnostics</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/plotly.js"></script>
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 36 36" width="31"><path fill="#5454e3" d="M18 1L33 6V16Q33 29 18 35Q3 29 3 16V6Z"/><path d="M7 18h6l3-7 4 13 3-8h6" stroke="white" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>InsightGuard</div>
+<nav>
+{% for key,label,path in pages %}
+{% if key=='overview' %}<small>Workspace</small>{% elif key=='lab' %}<small>Research</small>{% elif key=='analyst' %}<small>Reporting</small>{% endif %}
+<a href="#{{ key }}"><svg viewBox="0 0 24 24" width="18" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{path}}"/></svg>{{label}}</a>
+{% endfor %}
+</nav>
+<footer><div class="initials">HZ</div><div><b>Hanna Zhang</b><br><span>Analytics workspace</span></div></footer>
+</aside>
+<main>
+<header><div><button id="menu" aria-label="Toggle navigation">☰</button> Business Monitoring &amp; Statistical Diagnostics</div><span class="source"><i></i> Olist · Brazil <span class="divider">/</span> BRL</span></header>
+<div class="wrap">
+<div class="row head"><h1 id="heading"></h1>
+<div id="period">
+<label>From <input type="date" aria-label="From" id="from"></label>
+<label>To <input type="date" aria-label="To" id="to"></label>
+<select id="lag" aria-label="Comparison period">
+<option value="1">vs. 1 day earlier</option>
+<option selected value="7">vs. 7 days earlier</option>
+<option value="28">vs. 28 days earlier</option>
+<option value="0">vs. previous period</option>
+</select>
+</div></div>
+<div id="tools"></div>
+<div id="message" role="status">Loading local data…</div>
+<div id="content"></div>
+</div></main>
+</body>
+</html>
