@@ -1,0 +1,56 @@
+seed,method,multiplier,detected,delay,prior,incremental,start,end,scenario,magnitude,duration,segment,impact,rank,estimate,quality,before,after,manifest,expected_impact,affected
+2321,Z-score,1.0,False,,True,False,2018-07-25,2018-08-07,shift,0.8,14,All,-438690.33,,,False,3853,785,785,-434325.15,3068
+2321,Seasonal,1.0,False,,False,False,2018-07-25,2018-08-07,shift,0.8,14,All,-438690.33,,,False,3853,785,785,-434325.15,3068
+2321,MAD,1.0,False,,False,False,2018-07-25,2018-08-07,shift,0.8,14,All,-438690.33,,,False,3853,785,785,-434325.15,3068
+2321,Fixed,1.0,False,,False,False,2018-07-25,2018-08-07,shift,0.8,14,All,-438690.33,,,False,3853,785,785,-434325.15,3068
+2321,EWMA,1.0,False,,False,False,2018-07-25,2018-08-07,shift,0.8,14,All,-438690.33,,,False,3853,785,785,-434325.15,3068
+2217,MAD,1.0,False,,False,False,2018-06-11,2018-06-15,missing,0.8,5,All,-146276.2,,,True,1197,242,1197,-143022.26,955
+2217,Seasonal,1.0,False,,False,False,2018-06-11,2018-06-15,missing,0.8,5,All,-146276.2,,,True,1197,242,1197,-143022.26,955
+2217,EWMA,1.0,False,,False,False,2018-06-11,2018-06-15,missing,0.8,5,All,-146276.2,,,True,1197,242,1197,-143022.26,955
+1907,MAD,1.0,False,,False,False,2018-03-15,2018-03-19,drop,0.8,5,All,-142569.97,,,False,1235,228,228,-138389.34,1007
+1907,EWMA,1.0,False,,False,False,2018-03-15,2018-03-19,drop,0.8,5,All,-142569.97,,,False,1235,228,228,-138389.34,1007
+1748,Fixed,1.0,False,,True,False,2018-01-08,2018-01-12,missing,0.8,5,All,-141010.15,,,True,1323,260,1323,-142790.99,1063
+1748,Z-score,1.0,False,,False,False,2018-01-08,2018-01-12,missing,0.8,5,All,-141010.15,,,True,1323,260,1323,-142790.99,1063
+1706,Z-score,1.0,False,,False,False,2018-01-08,2018-01-12,drop,0.8,5,All,-140059.39,,,False,1323,289,289,-142790.99,1034
+1706,Fixed,1.0,False,,True,False,2018-01-08,2018-01-12,drop,0.8,5,All,-140059.39,,,False,1323,289,289,-142790.99,1034
+1706,Seasonal,1.0,False,,False,False,2018-01-08,2018-01-12,drop,0.8,5,All,-140059.39,,,False,1323,289,289,-142790.99,1034
+2047,EWMA,1.0,False,,False,False,2018-04-28,2018-05-04,gradual,0.8,7,All,-121798.0,,,False,1699,816,816,-117483.28,883
+2047,MAD,1.0,False,,False,False,2018-04-28,2018-05-04,gradual,0.8,7,All,-121798.0,,,False,1699,816,816,-117483.28,883
+2047,Fixed,1.0,False,,False,False,2018-04-28,2018-05-04,gradual,0.8,7,All,-121798.0,,,False,1699,816,816,-117483.28,883
+2315,Z-score,1.0,False,,False,False,2018-07-25,2018-07-31,gradual,0.8,7,All,-109761.31,,,False,1671,889,889,-114944.8,782
+2315,Seasonal,1.0,False,,False,False,2018-07-25,2018-07-31,gradual,0.8,7,All,-109761.31,,,False,1671,889,889,-114944.8,782
+1968,EWMA,1.0,False,,False,False,2018-03-15,2018-03-19,multiple,0.8,5,SP + RJ,-77924.52,,,False,1235,657,657,-73558.61,578
+1968,Fixed,1.0,False,,False,False,2018-03-15,2018-03-19,multiple,0.8,5,SP + RJ,-77924.52,,,False,1235,657,657,-73558.61,578
+1968,MAD,1.0,False,,False,False,2018-03-15,2018-03-19,multiple,0.8,5,SP + RJ,-77924.52,,,False,1235,657,657,-73558.61,578
+1968,Seasonal,1.0,False,,False,False,2018-03-15,2018-03-19,multiple,0.8,5,SP + RJ,-77924.52,,,False,1235,657,657,-73558.61,578
+2236,Z-score,1.0,False,,False,False,2018-06-11,2018-06-15,multiple,0.8,5,SP + RJ,-73219.18,,,False,1197,650,650,-69210.48,547
+1931,Fixed,1.0,False,,False,False,2018-03-15,2018-03-19,region,0.8,5,SP,-57053.62,1.0,-40197.979999999996,False,1235,795,795,-55510.22,440
+1931,EWMA,1.0,False,,False,False,2018-03-15,2018-03-19,region,0.8,5,SP,-57053.62,1.0,-40197.979999999996,False,1235,795,795,-55510.22,440
+1931,Seasonal,1.0,False,,False,False,2018-03-15,2018-03-19,region,0.8,5,SP,-57053.62,1.0,-40197.979999999996,False,1235,795,795,-55510.22,440
+1931,MAD,1.0,False,,False,False,2018-03-15,2018-03-19,region,0.8,5,SP,-57053.62,1.0,-40197.979999999996,False,1235,795,795,-55510.22,440
+1730,Z-score,1.0,False,,False,False,2018-01-08,2018-01-12,region,0.8,5,SP,-54472.85,1.0,-35090.590000000004,False,1323,896,896,-54122.16,427
+2144,EWMA,1.0,False,,False,False,2018-05-20,2018-05-24,composition,0.8,5,New → Returning mix,-40332.8,,,False,810,810,810,-36956.17,638
+2144,Fixed,1.0,False,,False,False,2018-05-20,2018-05-24,composition,0.8,5,New → Returning mix,-40332.8,,,False,810,810,810,-36956.17,638
+2144,MAD,1.0,False,,False,False,2018-05-20,2018-05-24,composition,0.8,5,New → Returning mix,-40332.8,,,False,810,810,810,-36956.17,638
+1943,Seasonal,1.0,False,,False,False,2018-03-15,2018-03-19,composition,0.8,5,New → Returning mix,-21973.72,,,False,1235,1235,1235,-23891.46,947
+1943,Z-score,1.0,False,,False,False,2018-03-15,2018-03-19,composition,0.8,5,New → Returning mix,-21973.72,,,False,1235,1235,1235,-23891.46,947
+2205,Z-score,1.0,False,,False,False,2018-06-11,2018-06-15,category,0.8,5,health_beauty,-18379.35,1.0,-18564.219999999998,False,1197,1077,1077,-19198.66,120
+2205,Seasonal,1.0,False,,False,False,2018-06-11,2018-06-15,category,0.8,5,health_beauty,-18379.35,1.0,-18564.219999999998,False,1197,1077,1077,-19198.66,120
+2205,MAD,1.0,False,,False,False,2018-06-11,2018-06-15,category,0.8,5,health_beauty,-18379.35,1.0,-18564.219999999998,False,1197,1077,1077,-19198.66,120
+2205,EWMA,1.0,False,,False,False,2018-06-11,2018-06-15,category,0.8,5,health_beauty,-18379.35,1.0,-18564.219999999998,False,1197,1077,1077,-19198.66,120
+2205,Fixed,1.0,False,,False,False,2018-06-11,2018-06-15,category,0.8,5,health_beauty,-18379.35,1.0,-18564.219999999998,False,1197,1077,1077,-19198.66,120
+2151,Seasonal,1.0,False,,False,False,2018-05-20,2018-05-20,duplicates,0.2,1,All,2760.87,,,True,161,192,161,3917.31,31
+2151,Z-score,1.0,False,,False,False,2018-05-20,2018-05-20,duplicates,0.2,1,All,2760.87,,,True,161,192,161,3917.31,31
+2151,MAD,1.0,False,,False,False,2018-05-20,2018-05-20,duplicates,0.2,1,All,2760.87,,,True,161,192,161,3917.31,31
+2151,Fixed,1.0,False,,False,False,2018-05-20,2018-05-20,duplicates,0.2,1,All,2760.87,,,True,161,192,161,3917.31,31
+2151,EWMA,1.0,False,,False,False,2018-05-20,2018-05-20,duplicates,0.2,1,All,2760.87,,,True,161,192,161,3917.31,31
+1786,EWMA,1.0,False,,False,False,2018-01-30,2018-01-30,spike,0.2,1,All,2781.79,,,False,257,298,298,5917.77,41
+1786,Fixed,1.0,False,,False,False,2018-01-30,2018-01-30,spike,0.2,1,All,2781.79,,,False,257,298,298,5917.77,41
+1786,MAD,1.0,False,,False,False,2018-01-30,2018-01-30,spike,0.2,1,All,2781.79,,,False,257,298,298,5917.77,41
+1786,Seasonal,1.0,False,,False,False,2018-01-30,2018-01-30,spike,0.2,1,All,2781.79,,,False,257,298,298,5917.77,41
+1786,Z-score,1.0,False,,False,False,2018-01-30,2018-01-30,spike,0.2,1,All,2781.79,,,False,257,298,298,5917.77,41
+2291,EWMA,1.0,False,,False,False,2018-07-03,2018-07-03,join,0.2,1,All,3631.23,,,True,216,250,216,5261.46,34
+2291,Seasonal,1.0,False,,False,False,2018-07-03,2018-07-03,join,0.2,1,All,3631.23,,,True,216,250,216,5261.46,34
+2291,Z-score,1.0,False,,False,False,2018-07-03,2018-07-03,join,0.2,1,All,3631.23,,,True,216,250,216,5261.46,34
+2291,MAD,1.0,False,,False,False,2018-07-03,2018-07-03,join,0.2,1,All,3631.23,,,True,216,250,216,5261.46,34
+2291,Fixed,1.0,False,,False,False,2018-07-03,2018-07-03,join,0.2,1,All,3631.23,,,True,216,250,216,5261.46,34
