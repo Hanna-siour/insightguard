@@ -22,3 +22,9 @@ report:
 	$(PY) paper.py
 reproduce:
 	$(MAKE) data build benchmark audit test report
+
+.PHONY: pages test-pages
+pages:
+	$(PY) pages.py
+test-pages: pages
+	TEST_PAGES=1 $(PY) -m pytest -q tests/test_pages.py

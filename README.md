@@ -1,22 +1,32 @@
 # InsightGuard
 
-**Investigate an e-commerce GMV alert from source records to a defensible business decision.** A local DuckDB, Python and Plotly workspace by Hanna Zhang, developed with AI assistance.
+**[Open the live dashboard ↗](https://hanna-siour.github.io/insightguard/)** · [Two-minute walkthrough](#two-minute-demo) · [Technical report](reports/InsightGuard.pdf)
+
+No login or installation required. Start with **Investigate change** to see how buyer count, order frequency and basket value explain the November sales spike.
+
+**Investigate an e-commerce GMV alert from source records to a defensible business decision.** A DuckDB, Python and Plotly workspace by Hanna Zhang, developed with AI assistance.
 
 A marketplace manager sees sales fall. Is a batch missing? Did fewer buyers order, or did baskets shrink? Which regions warrant investigation? InsightGuard combines data checks, rolling forecasts, exact attribution and claim verification on **98,353 Olist orders**.
 
-**The best forecast missed most injected incidents.** Weekday adjustment reduced forecast WAPE from 24.72% to 21.88% against a matched baseline. Yet a rolling Z-score caught 45.76% of 660 injected events, versus 21.21% for Seasonal. A volatile calibration quarter made the latter unusually conservative. [Read the eight-page study](reports/InsightGuard.pdf) · [Inspect the benchmark](results/benchmark/summary.csv) · [Run the demo](#run-locally)
+**The best forecast missed most injected incidents.** Weekday adjustment reduced forecast WAPE from 24.72% to 21.88% against a matched baseline. Yet a rolling Z-score caught 45.76% of 660 injected events, versus 21.21% for Seasonal. A volatile calibration quarter made the latter unusually conservative. [Read the eight-page study](reports/InsightGuard.pdf) · [Inspect the benchmark](results/benchmark/summary.csv) · [Run locally](#run-locally)
 
-![Executive overview of the November 24 spike](docs/overview.png)
+[![Executive overview of the November 24 spike](docs/overview.png)](https://hanna-siour.github.io/insightguard/)
 
 ## Two-minute demo
 
 1. **0–25 s** • Open Overview. On November 24, 2017 merchandise value reached R$152,653.74. The seasonal expectation was R$24,385.63. Check the volume warning before proposing a promotion story.
 2. **25–55 s** • Click **Investigate change**. Compared with November 17, the increase was R$123,444.67. More buyers accounted for +R$139,222.66, frequency +R$218.72 and AOV −R$15,996.71. Both allocation methods reconcile before rounding. Change the partition to inspect baskets by state and category.
 3. **55–80 s** • In **Composition**, load the historical reversal. July 13–19, 2018 shows higher AOV within both customer groups and a slight decline in aggregate.
-4. **80–105 s** • In **Experiment lab**, replay a seeded transaction drop. Compare misses with Model evaluation. This modifies a copy of order records.
-5. **105–120 s** • In **AI analyst**, switch from Original to Causal assertion and inspect the rejected claim. The local deterministic engine makes no API calls.
+4. **80–105 s** • In [Experiment lab](https://hanna-siour.github.io/insightguard/#lab), choose Level shift, 80%, 14 days and July 25, 2018. See why all five detectors missed the simulated drop in [the failure analysis](docs/benchmark.md).
+5. **105–120 s** • In **AI analyst**, switch from Original to Causal assertion and inspect the rejected claim. The verifier runs without an external language model.
 
 ![Waterfall and numerical checks](docs/investigation.png)
+
+## How the web demo works
+
+[GitHub Pages](https://hanna-siour.github.io/insightguard/) serves the dashboard from the `gh-pages` branch. The browser computes period comparisons, Shapley allocations, composition shifts, Fisher tests with BH adjustment and claim checks from aggregate data. Distinct buyer counts use daily totals and counts of successive purchase dates, without exposing order or buyer identifiers.
+
+The demo loads precomputed monitor histories and replays 660 interventions and 10 controls. The local Flask version supports new seeds, durations, magnitudes and target segments. To rebuild the site after the setup below, use `make pages`. To check it against the Python calculations and exercise desktop and mobile layouts in Chrome, use `make test-pages`. Changes to `main` require a separate rebuild and publication of the generated site.
 
 ## Run locally
 

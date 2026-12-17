@@ -24,6 +24,7 @@ function chart(id,traces,layout={}){
  return Plotly.newPlot(id,traces,{height:255,margin:{t:10,l:12,b:18,r:15},font:{family:"-apple-system, BlinkMacSystemFont, sans-serif",size:11,color:"#61718b"},showlegend:false,xaxis:{...axis,showgrid:false},yaxis:axis,hovermode:"closest",hoverlabel:{bgcolor:"#18263e",font:{color:"white"}},...layout},{displayModeBar:false,responsive:true,displaylogo:false});
 }
 async function get(path,params={}){
+ if(window.pagesDemo) return window.pagesDemo.get(path,params);
  const r=await fetch("/api/"+path+"?"+new URLSearchParams(params));
  if(!r.ok){let err=await r.json().catch(()=>({}));throw Error(err.error||"Unable to load "+path+". Review the local server log.");}
  return r.json();
@@ -138,6 +139,12 @@ function save(name,obj){
 }
 const scenarios={drop:"Volume drop",gradual:"Gradual decline",shift:"Level shift",spike:"Sales spike",region:"State decline",category:"Category decline",composition:"Buyer mix shift",missing:"Missing data",duplicates:"Duplicates",join:"Join inflation",control:"Unchanged history",multiple:"Multiple shocks"};
 async function lab(token){
+ if(window.pagesDemo){
+   const trials=await get("replays");
+   if(token===sequence) showTrial(window.pagesDemo.replay(trials),
+     "Benchmark replay · Explore 660 recorded interventions and 10 controls. Each selection loads the actual Python results for that seed. Use the local app for new trials.");
+   return;
+ }
  const controls=await get("controls");
  if(token!==sequence)return;
  const key={region:"state",category:"category"}[state.scenario];
@@ -147,8 +154,11 @@ async function lab(token){
  const {scenario,segment,magnitude,duration,seed}=state;
  const r=await get("lab",{scenario,segment,magnitude,duration,seed});
  if(token!==sequence)return;
+ showTrial(r,"Semi-synthetic experiment · A copy of historical orders is modified. The same seed selects the same dates. An alert may also reflect background variation.");
+}
+function showTrial(r,description){
  labOutput=r;
- $("content").innerHTML=note("Semi-synthetic experiment · A copy of historical orders is modified. The same seed selects the same dates. An alert may also reflect background variation.")+
+ $("content").innerHTML=note(description)+
  `<div class="grid">${box("Ground truth · "+scenarios[r.scenario],facts([["Window",span(r.start,r.end)],["Segment",esc(r.segment)],["GMV impact",money(r.impact,2)],["Localization rank",r.rank??"—"],["Pipeline check",r.quality?"Flagged":"Passed"]]),'<button id="exportLab" class="link">Export JSON ↓</button>')}${box("First alert",table(["Method","Alert in window","Delay (days)"],r.results.map(x=>[esc(x.method),badge(x.detected?"Yes":"No",x.detected?"info":""),x.delay??"—"])))}</div>`+
  box("Daily GMV · BRL",plot("experiment"),badge("Simulation","warning"));
  $("exportLab").onclick=()=>save("experiment",labOutput);
@@ -172,7 +182,7 @@ function methods(){
  <h3>Can we localize the change?</h3><p>Shapley values average the marginal contributions from six factor orders. Log weights multiply each factor’s log ratio by ΔGMV / Δlog(GMV). Both reconcile to the comparison period. Segment sums reconcile within each partition, and order-share tests are exploratory.</p>
  <h3>Could mix reverse the conclusion?</h3><p>ΔAOV = Σ average weight × Δmean + Σ average mean × Δweight. Weights are order shares. Buyer status reflects observed purchase history and can be left censored.</p>
  <h3>Can a verifier catch report errors?</h3><p>Structured claims are checked for exact agreement with allow-listed evidence. The stress tests use programmed errors. There is no live model or measured LLM performance.</p>
- <h3>Reproduction</h3><pre>make setup\\nmake data\\nmake build\\nmake benchmark\\nmake test\\nmake app</pre><p>Local repository · No public deployment. Open README.md for study design, limitations and commands.</p></div>`.replaceAll("\\n","\n"));
+ <h3>Reproduction</h3><pre>make setup\\nmake data\\nmake build\\nmake benchmark\\nmake test\\nmake app</pre><p><a href="https://github.com/Hanna-siour/insightguard">View source and methodology on GitHub</a>. The web demo runs on aggregate data and recorded trials. The local version runs new experiments.</p></div>`.replaceAll("\\n","\n"));
 }
 async function render(){
  const token=++sequence;
@@ -222,7 +232,7 @@ document.addEventListener("change",e=>{
  const t=e.target;
  if(t.id in state)state[t.id]=t.value;
  if(t.id==="scenario")state.segment="";
- if(page==="lab"&&t.id!=="scenario")return;
+ if(page==="lab"&&!window.pagesDemo&&t.id!=="scenario")return;
  if(t.id==="to"&&($("from").value>t.value||page==="explorer"))$("from").value=t.value;
  if(t.id==="from"&&$("to").value<t.value)$("to").value=t.value;
  render();
