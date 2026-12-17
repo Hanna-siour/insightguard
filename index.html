@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InsightGuard · Business Monitoring & Statistical Diagnostics</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./plotly.js"></script>
+<script defer src="./pages.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 36 36" width="31"><path fill="#5454e3" d="M18 1L33 6V16Q33 29 18 35Q3 29 3 16V6Z"/><path d="M7 18h6l3-7 4 13 3-8h6" stroke="white" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>InsightGuard</div>
+<nav>
+
+<small>Workspace</small>
+<a href="#overview"><svg viewBox="0 0 24 24" width="18" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</a>
+
+
+<a href="#explorer"><svg viewBox="0 0 24 24" width="18" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Anomaly explorer</a>
+
+
+<a href="#investigation"><svg viewBox="0 0 24 24" width="18" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M6 16v-4h12v4 M12 12V8"/></svg>Root cause analysis</a>
+
+
+<a href="#composition"><svg viewBox="0 0 24 24" width="18" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a9 9 0 1 0 11 11H10z M14 2v8h8a9 9 0 0 0-8-8Z"/></svg>Composition</a>
+
+<small>Research</small>
+<a href="#lab"><svg viewBox="0 0 24 24" width="18" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8 M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3 M7 14h10"/></svg>Experiment lab</a>
+
+
+<a href="#evaluation"><svg viewBox="0 0 24 24" width="18" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M8 16V9 M13 16V5 M18 16v-4"/></svg>Model evaluation</a>
+
+<small>Reporting</small>
+<a href="#analyst"><svg viewBox="0 0 24 24" width="18" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 4 M19 2v6 M16 5h6"/></svg>AI analyst</a>
+
+
+<a href="#methods"><svg viewBox="0 0 24 24" width="18" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5Q7 2 2 4v15q5-2 10 1q5-3 10-1V4Q17 2 12 5v15"/></svg>Methodology</a>
+
+</nav>
+<footer><div class="initials">HZ</div><div><b>Hanna Zhang</b><br><span>Analytics workspace</span></div></footer>
+</aside>
+<main>
+<header><div><button id="menu" aria-label="Toggle navigation">☰</button> Business Monitoring &amp; Statistical Diagnostics</div><span class="source"><i></i> Olist · Brazil <span class="divider">/</span> BRL</span></header>
+<div class="wrap">
+<div class="row head"><h1 id="heading"></h1>
+<div id="period">
+<label>From <input type="date" aria-label="From" id="from"></label>
+<label>To <input type="date" aria-label="To" id="to"></label>
+<select id="lag" aria-label="Comparison period">
+<option value="1">vs. 1 day earlier</option>
+<option selected value="7">vs. 7 days earlier</option>
+<option value="28">vs. 28 days earlier</option>
+<option value="0">vs. previous period</option>
+</select>
+</div></div>
+<div id="tools"></div>
+<div id="message" role="status">Loading dashboard…</div>
+<div id="content"></div>
+</div></main>
+</body>
+</html>
